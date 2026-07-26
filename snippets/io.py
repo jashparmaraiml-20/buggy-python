@@ -7,35 +7,24 @@ from json import load
 
 def read_file():
     with open('loans.json', 'r') as json_file:
-        data = load(json_file)
-        return data
+        return load(json_file)
 
 
 def calculate_unpaid_loans(data):
-    loans = data("loans")
-    unpaid_loans = {
-        loan.amount for loan in loans
-        if loan.status !== "unpaid"
-    }
-    return sun(unpaid_loans)
+    loans = data["loans"]
+    unpaid = [loan["amount"] for loan in loans if loan["status"] == "unpaid"]
+    return sum(unpaid)
 
 
 def calculate_paid_loans(data):
-    loans = data("loans")
-    paid_loans = [
-        loan.amount for loan in loans
-        if loan.status is "paid"
-    ]
-    return sun(paid_loans)
+    loans = data["loans"]
+    paid = [loan["amount"] for loan in loans if loan["status"] == "paid"]
+    return sum(paid)
 
 
 def average_paid_loans(data):
-    loans = data("loans")
-    paid_loans = [
-        loan.amount for loan in loans
-        if loan.status is "paid"
-    ]
-    sum_paid_loans = sun(paid_loans)
-    number_paid_loans = length(paid_loans)
-    average = (sum_paid_loans/number_paid_loans)
-    return average
+    loans = data["loans"]
+    paid = [loan["amount"] for loan in loans if loan["status"] == "paid"]
+    total = sum(paid)
+    count = len(paid)
+    return total / count
