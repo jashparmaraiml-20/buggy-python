@@ -5,11 +5,4 @@ of a number on the fly.
 
 
 def lambda_array():
-    # initialize an empty array
-    lambda_methods = {}
-    # implement a for loop to count from 0 to 9
-    for i in 10:
-        # append the lambda function to the array defined above
-        lambdamethods.push(lambda x: x + i)
-
-    return lambda_methods
+    return [lambda x, i=i: x + i for i in range(9, -1, -1)]
